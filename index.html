@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>SNEAKER SUPREME | Authentic Store 2026</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <style>
+        :root { --red: #e60000; --black: #0a0a0a; --white: #ffffff; --overlay: rgba(0,0,0,0.7); }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background: #fcfcfc; color: #333; overflow-x: hidden; padding-top: 80px; }
+        a { text-decoration: none; color: inherit; }
+
+        /* NAVBAR */
+        nav { background: var(--black); height: 80px; display: flex; align-items: center; justify-content: space-between; padding: 0 5%; position: fixed; top: 0; width: 100%; z-index: 1000; box-shadow: 0 4px 15px rgba(0,0,0,0.3); }
+        .logo { color: var(--white); font-size: 24px; font-weight: 900; letter-spacing: 1px; }
+        .logo span { color: var(--red); }
+        .nav-center { display: flex; align-items: center; gap: 15px; flex-grow: 1; justify-content: center; }
+        .search-box { position: relative; width: 400px; }
+        .search-box input { width: 100%; padding: 12px 40px 12px 20px; border-radius: 30px; border: none; background: #222; color: white; outline: none; transition: 0.3s; }
+        .search-box i { position: absolute; right: 15px; top: 12px; color: #777; }
+        .nav-right { display: flex; align-items: center; gap: 20px; }
+        .nav-right a, .nav-btn { color: var(--white); font-size: 20px; cursor: pointer; position: relative; transition: 0.3s; background: none; border: none; }
+        .badge { position: absolute; top: -8px; right: -10px; background: var(--red); color: white; font-size: 10px; padding: 2px 5px; border-radius: 10px; }
+
+        /* HERO BANNER */
+        .hero { width: 100%; height: 500px; position: relative; overflow: hidden; background: var(--black); margin-bottom: 50px; }
+        .hero img { width: 100%; height: 100%; object-fit: cover; opacity: 0.6; animation: zoom 20s infinite alternate; }
+        @keyframes zoom { from { transform: scale(1); } to { transform: scale(1.2); } }
+        .hero-content { position: absolute; top: 50%; left: 5%; transform: translateY(-50%); color: white; z-index: 10; max-width: 600px; }
+        .hero-content h1 { font-size: 60px; font-weight: 900; line-height: 1.1; margin-bottom: 20px; text-transform: uppercase; }
+        .hero-content h1 span { color: var(--red); }
+        .hero-content p { font-size: 18px; margin-bottom: 30px; opacity: 0.9; }
+        .btn-shop { padding: 15px 40px; background: var(--red); color: white; font-weight: bold; border-radius: 5px; transition: 0.3s; }
+
+        /* SIDEBAR FILTER */
+        .filter-sidebar { position: fixed; top: 0; left: -320px; width: 320px; height: 100vh; background: white; z-index: 2000; padding: 30px; box-shadow: 5px 0 30px rgba(0,0,0,0.2); transition: 0.4s; overflow-y: auto; }
+        .filter-sidebar.active { left: 0; }
+        .overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--overlay); z-index: 1500; opacity: 0; visibility: hidden; transition: 0.3s; }
+        .overlay.active { opacity: 1; visibility: visible; }
+        .f-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; border-bottom: 2px solid #eee; padding-bottom: 15px; }
+        .f-group { margin-bottom: 25px; }
+        .f-group h4 { margin-bottom: 15px; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: #888; }
+        .f-group label { display: block; margin-bottom: 8px; font-size: 14px; cursor: pointer; transition: 0.2s; }
+        .f-group label:hover { color: var(--red); }
+        
+        .color-dots { display: flex; gap: 10px; flex-wrap: wrap; }
+        .color-filter { display: none; }
+        .color-label { width: 25px; height: 25px; border-radius: 50%; border: 2px solid #eee; cursor: pointer; position: relative; }
+        .color-filter:checked + .color-label { border-color: var(--red); transform: scale(1.2); }
+
+        /* GRID & SECTIONS */
+        .brand-section { padding: 0 5% 50px; }
+        .section-title { font-size: 28px; font-weight: 900; margin-bottom: 25px; display: flex; align-items: center; text-transform: uppercase; color: var(--black); }
+        .section-title::after { content: ""; flex-grow: 1; height: 2px; background: #eee; margin-left: 20px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 30px; }
+        .card { background: white; border-radius: 15px; padding: 20px; position: relative; transition: 0.4s; border: 1px solid #f0f0f0; overflow: hidden; }
+        .card:hover { transform: translateY(-10px); border-color: var(--red); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .card img { width: 100%; height: 200px; object-fit: contain; transition: 0.6s; margin-bottom: 15px; }
+        .btn-view { position: absolute; bottom: -50px; left: 0; width: 100%; padding: 12px; background: var(--black); color: white; text-align: center; transition: 0.3s; font-weight: bold; }
+        .card:hover .btn-view { bottom: 0; }
+     </style>
+</head>
+<body>
+
+    <div class="overlay" id="overlay" onclick="toggleFilter()"></div>
+    
+    <div class="filter-sidebar" id="sidebar">
+        <div class="f-header"><h3>BỘ LỌC</h3><i class="fas fa-times" onclick="toggleFilter()" style="cursor:pointer"></i></div>
+        
+        <div class="f-group">
+            <h4>Hãng</h4>
+            <label><input type="checkbox" value="Nike" class="f-brand" onchange="applyFilter()"> Nike</label>
+            <label><input type="checkbox" value="Adidas" class="f-brand" onchange="applyFilter()"> Adidas</label>
+            <label><input type="checkbox" value="Puma" class="f-brand" onchange="applyFilter()"> Puma</label>
+            <label><input type="checkbox" value="MLB" class="f-brand" onchange="applyFilter()"> MLB</label>
+        </div>
+
+        <div class="f-group">
+            <h4>Khoảng giá</h4>
+            <label><input type="checkbox" value="0-3" class="f-price" onchange="applyFilter()"> Dưới 3 triệu</label>
+            <label><input type="checkbox" value="3-6" class="f-price" onchange="applyFilter()"> 3 - 6 triệu</label>
+            <label><input type="checkbox" value="6-99" class="f-price" onchange="applyFilter()"> Trên 6 triệu</label>
+        </div>
+
+        <div class="f-group">
+            <h4>Size giày</h4>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;">
+                <label><input type="checkbox" value="38" class="f-size" onchange="applyFilter()"> 38</label>
+                <label><input type="checkbox" value="39" class="f-size" onchange="applyFilter()"> 39</label>
+                <label><input type="checkbox" value="40" class="f-size" onchange="applyFilter()"> 40</label>
+                <label><input type="checkbox" value="41" class="f-size" onchange="applyFilter()"> 41</label>
+                <label><input type="checkbox" value="42" class="f-size" onchange="applyFilter()"> 42</label>
+                <label><input type="checkbox" value="43" class="f-size" onchange="applyFilter()"> 43</label>
+            </div>
+        </div>
+
+        <div class="f-group">
+            <h4>Màu sắc</h4>
+            <div class="color-dots">
+                <input type="checkbox" id="c-white" value="White" class="color-filter" onchange="applyFilter()">
+                <label for="c-white" class="color-label" style="background:#fff" title="Trắng"></label>
+                
+                <input type="checkbox" id="c-black" value="Black" class="color-filter" onchange="applyFilter()">
+                <label for="c-black" class="color-label" style="background:#000" title="Đen"></label>
+                
+                <input type="checkbox" id="c-blue" value="Blue" class="color-filter" onchange="applyFilter()">
+                <label for="c-blue" class="color-label" style="background:#007bff" title="Xanh"></label>
+
+                <input type="checkbox" id="c-red" value="Red" class="color-filter" onchange="applyFilter()">
+                <label for="c-red" class="color-label" style="background:red" title="Đỏ"></label>
+            </div>
+        </div>
+        
+        <button onclick="resetFilters()" style="width:100%; padding:10px; background:#eee; border:none; border-radius:5px; cursor:pointer">Xóa tất cả bộ lọc</button>
+    </div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <nav>
+        <a href="index.html" class="logo">SNEAKER<span>SUPREME</span></a>
+        <div class="nav-center">
+            <div class="search-box">
+                <input type="text" id="search" placeholder="Tìm kiếm giày..." onkeyup="applyFilter()">
+                <i class="fas fa-search"></i>
+            </div>
+        </div>
+        <div class="nav-right">
+            <a href="index.html"><i class="fas fa-home"></i></a>
+            <button class="nav-btn" onclick="toggleFilter()"><i class="fas fa-sliders-h"></i></button>
+            <a href="javascript:void(0)" onclick="checkCartAccess()">
+                <i class="fas fa-shopping-bag"></i> <span class="badge" id="cart-cnt">0</span>
+            </a>
+            <div id="user-area"></div>
+        </div>
+    </nav>
+
+    <div class="hero">
+        <img src="https://images.unsplash.com/photo-1556906781-9a412961c28c?q=80&w=2000" alt="Banner">
+        <div class="hero-content">
+            <h1>UNLEASH YOUR <span>STYLE</span></h1>
+            <p>Khám phá bộ sưu tập Sneaker độc quyền năm 2026.</p>
+            <a href="#main-container" class="btn-shop">MUA NGAY</a>
+        </div>
+    </div>
+
+    <div id="main-container"></div>
+
+    <footer style="background: #0a0a0a; color: #888; padding: 60px 5% 20px; border-top: 5px solid #e60000; margin-top: 50px;">
+        <div style="text-align: center;">&copy; 2026 SNEAKER SUPREME. All rights reserved.</div>
+    </footer>
+
+    <script>
+        const db = [
+            {id:1, b:"Nike", n:"Air Jordan 1 High Chicago", p:5800000, img:"https://images.unsplash.com/photo-1584735175315-9d58238a06c4?w=400", s:[40,41,42], c:"Red"},
+            {id:2, b:"Nike", n:"Air Force 1 '07 White", p:2900000, img:"https://images.unsplash.com/photo-1595341888016-a392ef81b7de?w=400", s:[38,39,40,41,42,43], c:"White"},
+            {id:3, b:"Nike", n:"Dunk Low Panda", p:3500000, img:"https://images.unsplash.com/photo-1600185365926-3a2ce3cdb9eb?w=400", s:[39,40,41], c:"Black"},
+            {id:6, b:"Adidas", n:"Samba OG White", p:3200000, img:"https://images.unsplash.com/photo-1605348532760-6753d2c43329?w=400", s:[38,39,40], c:"White"},
+            {id:10, b:"Adidas", n:"Yeezy Boost 350", p:8500000, img:"https://images.unsplash.com/photo-1581101767229-873298525d90?w=400", s:[41,42,43], c:"Black"},
+            {id:11, b:"Puma", n:"Palermo Blue", p:2400000, img:"https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=400", s:[40,41], c:"Blue"},
+            {id:16, b:"MLB", n:"Big Ball Chunky A", p:2800000, img:"https://images.unsplash.com/photo-1603191659812-ee978eeeef76?w=400", s:[38,39], c:"White"}
+        ];
+
+        function toggleFilter() {
+            document.getElementById('sidebar').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function render(data) {
+            const container = document.getElementById('main-container');
+            container.innerHTML = data.length === 0 ? `<div style="text-align:center; padding:100px;">Không tìm thấy sản phẩm phù hợp.</div>` : "";
+            const brands = [...new Set(data.map(i => i.b))];
+            brands.forEach(br => {
+                const prods = data.filter(i => i.b === br);
+                container.innerHTML += `
+                    <div class="brand-section">
+                        <div class="section-title">${br}</div>
+                        <div class="grid">${prods.map(p => `
+                            <div class="card">
+                                <img src="${p.img}">
+                                <h3>${p.n}</h3>
+                                <div style="color:red; font-weight:bold">${p.p.toLocaleString()} ₫</div>
+                                <a href="javascript:void(0)" onclick="goDetail(${p.id})" class="btn-view">CHI TIẾT</a>
+                            </div>`).join('')}</div>
+                    </div>`;
+            });
+        }
+
+        function applyFilter() {
+            const searchVal = document.getElementById('search').value.toLowerCase();
+            const selBrands = [...document.querySelectorAll('.f-brand:checked')].map(c => c.value);
+            const selSizes = [...document.querySelectorAll('.f-size:checked')].map(c => parseInt(c.value));
+            const selColors = [...document.querySelectorAll('.color-filter:checked')].map(c => c.value);
+            const selPriceRanges = [...document.querySelectorAll('.f-price:checked')].map(c => c.value);
+
+            const result = db.filter(item => {
+                const matchName = item.n.toLowerCase().includes(searchVal);
+                const matchBrand = selBrands.length === 0 || selBrands.includes(item.b);
+                const matchColor = selColors.length === 0 || selColors.includes(item.c);
+                const matchSize = selSizes.length === 0 || item.s.some(size => selSizes.includes(size));
+                
+                let matchPrice = selPriceRanges.length === 0;
+                selPriceRanges.forEach(range => {
+                    const [min, max] = range.split('-').map(Number);
+                    if (max === 99) {
+                        if (item.p >= min * 1000000) matchPrice = true;
+                    } else {
+                        if (item.p >= min * 1000000 && item.p <= max * 1000000) matchPrice = true;
+                    }
+                });
+
+                return matchName && matchBrand && matchColor && matchSize && matchPrice;
+            });
+
+            render(result);
+        }
+
+        function resetFilters() {
+            document.querySelectorAll('input[type="checkbox"]').forEach(c => c.checked = false);
+            applyFilter();
+        }
+
+        function goDetail(id) {
+            localStorage.setItem('sel_prod', JSON.stringify(db.find(x => x.id === id)));
+            window.location.href = 'detail.html';
+            toggleChat(); // Đóng chat khi xem chi tiết
+        }
+
+        function checkCartAccess() {
+            if(localStorage.getItem('user_login')) window.location.href = 'cart.html';
+            else { alert('Vui lòng đăng nhập!'); window.location.href = 'login.html'; }
+        }
+
+        window.onload = () => {
+            render(db);
+            const u = localStorage.getItem('user_login');
+            document.getElementById('user-area').innerHTML = u ? `<a href="javascript:void(0)" onclick="localStorage.removeItem('user_login');location.reload()"><i class="fas fa-sign-out-alt"></i></a>` : `<a href="login.html"><i class="far fa-user"></i></a>`;
+            document.getElementById('cart-cnt').innerText = JSON.parse(localStorage.getItem('cart') || '[]').length;
+        };
+    </script>
+</body>
+</html>
